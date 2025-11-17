@@ -1,0 +1,31 @@
+name: Complete CI Pipeline
+
+on:
+  push:
+
+jobs:
+  run-ci-job:
+    runs-on: ubuntu-latest
+
+    env:
+      CI_MESSAGE: "CI Pipeline Executed Successfully"
+      AUTHOR: "GitHub Actions"
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Create Script File
+        run: |
+          echo "#!/bin/bash" > ci_script.sh
+          echo "echo \"Author: $AUTHOR\"" >> ci_script.sh
+          echo "echo \"$CI_MESSAGE\"" >> ci_script.sh
+
+      - name: Give Execute Permission
+        run: chmod +x ci_script.sh
+
+      - name: Execute CI Script
+        run: ./ci_script.sh
+
+      - name: Final Confirmation
+        run: echo "CI Pipeline Finished Successfully!"
